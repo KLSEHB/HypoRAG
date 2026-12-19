@@ -1,0 +1,45 @@
+{
+  "empty_hypothesis_benign": {
+    "list": 826,
+    "object": 19
+  },
+  "outcomes": {
+    "benign": 2433,
+    "failed": 18,
+    "vulnerable": 160
+  },
+  "s0": {
+    "attempts": {
+      "retry": 69,
+      "schema": 18,
+      "success": 2593
+    },
+    "recorded_tokens": {
+      "completion_tokens": 7129927,
+      "prompt_tokens": 5037871
+    },
+    "status": {
+      "schema": 18,
+      "success": 2593
+    }
+  },
+  "s5": {
+    "attempts": {
+      "retry": 111,
+      "success": 2536
+    },
+    "recorded_tokens": {
+      "completion_tokens": 4514616,
+      "prompt_tokens": 9929416
+    },
+    "status": {
+      "success": 2536
+    }
+  },
+  "s5_tasks": 2536,
+  "total_functions": 2611,
+  "valid_token_means": {
+    "completion_tokens": 4425.298881604319,
+    "prompt_tokens": 5757.529888160432
+  }
+}

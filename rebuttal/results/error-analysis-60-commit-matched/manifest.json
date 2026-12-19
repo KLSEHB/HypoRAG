@@ -1,0 +1,19 @@
+{
+  "cases": 60,
+  "pairs": 59,
+  "fp": 30,
+  "fn": 30,
+  "causes": {
+    "FP": {
+      "Insufficient context information within single-function": 24,
+      "The model still judged the hypothesis incorrectly after the above factors were excluded": 6
+    },
+    "FN": {
+      "No hypothesis identifying the actual vulnerability was generated": 7,
+      "Insufficient context information within single-function": 20,
+      "The model still judged the hypothesis incorrectly after the above factors were excluded": 3
+    }
+  },
+  "s0_records": 60,
+  "s5_records": 77
+}

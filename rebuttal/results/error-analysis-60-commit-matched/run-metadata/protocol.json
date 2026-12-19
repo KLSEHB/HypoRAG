@@ -1,0 +1,141 @@
+{
+  "clone_threshold": 0.8,
+  "dense_top_k": 10,
+  "ranking": "common NPDS, fewer reverse, higher coverage, fewer output tokens then ID",
+  "reranked": 3,
+  "s0": {
+    "H1": "conservative_v1",
+    "H2": "recall_v2"
+  },
+  "s5": {
+    "P0": "baseline",
+    "P1": "case-mapped",
+    "P2": "case-mapped-visible-evidence",
+    "P3": "case-mapped-visible-cardinality",
+    "P4": "case-mapped-local-arithmetic"
+  },
+  "seed": 42,
+  "selection": "strict,transfer,hit@3,smaller taxonomy then ID",
+  "settings": {
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "medium"
+    },
+    "model": "Qwen/Qwen3.8-27B",
+    "reasoning_effort": "medium",
+    "response_format": {
+      "type": "json_object"
+    },
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "taxonomies": {
+    "M0": {
+      "families": {
+        "BOUNDS_SIZE_SHAPE_VALIDATION": "Lengths, offsets, scalar indices, dimensions, shapes, allocation/copy sizes, and arithmetic affecting them.",
+        "CONCURRENCY_SYNCHRONIZATION": "Races, locks, ordering, atomicity, publication, or thread interleavings.",
+        "ERROR_HANDLING_CLEANUP": "Unchecked failures, error propagation, initialization, rollback, or cleanup in error paths.",
+        "INFORMATION_EXPOSURE": "Unintended output, stale data, logging, response injection, timing, or disclosure.",
+        "INPUT_STATE_PERMISSION_VALIDATION": "Input syntax, protocol or application state, authorization, path/name trust, or security preconditions.",
+        "OTHER": "No supported fit.",
+        "POINTER_LOOKUP_VALIDATION": "Object, pointer, lookup, iterator, optional, or type validation.",
+        "RESOURCE_LIFETIME_MANAGEMENT": "Ownership, release, cleanup, use after release, double release, refcount, or resource leak."
+      },
+      "precedence": "Use RESOURCE for release/ownership; use INFORMATION when output disclosure is the direct missing protection; otherwise choose the earliest failed condition.",
+      "title": "Original eight-family taxonomy"
+    },
+    "M1": {
+      "families": {
+        "ALLOCATION_TRANSFER_EXTENT": "A dynamically allocated or resized object has an incorrect capacity/ownership contract for a later transfer even though no arithmetic, fixed-buffer bound, or multi-dimensional layout relation is the earlier failed condition.",
+        "CAPACITY_INDEX_EXTENT": "An array, table, string, collection, or fixed-capacity object is indexed, iterated, or copied beyond its declared element count or capacity.",
+        "CONCURRENCY_ORDERING_ATOMICITY": "Missing synchronization, interleaving, atomicity, RCU, or publication/order across threads.",
+        "CYCLE_REVISIT_TERMINATION": "Recursive or graph traversal can revisit a previously visited node, pixel, object, pointer target, or state because a visited/mark/cycle invariant is absent or not propagated to the recursive call. Use only when re-entry/cycle, rather than depth alone, is the direct failure.",
+        "DEPTH_BUDGET_TERMINATION": "Recursion or repeated processing can exceed an explicit maximum depth, iteration budget, or resource budget because the threshold check is absent, off by one, or occurs too late. Use only when a depth/budget bound, rather than revisitation, is the direct failure.",
+        "DIRECT_TRANSFER_EXTENT": "A read, write, copy, initialization, or fixed-buffer formatting operation uses an amount that can exceed a non-allocated source or destination extent.",
+        "DIVIDE_MODULO_NONZERO": "A division, modulus, reciprocal, or ratio operation is reached without proving its divisor/denominator is nonzero and otherwise valid. The immediate failed condition is the denominator precondition.",
+        "INFORMATION_EXPOSURE_OUTPUT_CONTROL": "Outward stale/sensitive data, logging, timing, encoding, or response control.",
+        "OBJECT_VALIDITY_TYPE_LOOKUP": "Object absence, invalid type/tag, failed lookup, invalid iterator/end state, optional presence, or invalid helper result.",
+        "OTHER": "No more-specific supported fit. This includes ownership transfer, release, refcount, invalid reference, cleanup order, callback-invalidated aliases; unchecked failures, initialization, error propagation, or rollback failures; and remaining protocol/application sequence, authorization, identity/capability, configuration, or trust-boundary invariants. Do not use OTHER when a remaining specific family directly describes the earliest failed safety condition.",
+        "PARSED_VALUE_DOMAIN_VALIDATION": "A parsed, decoded, configured, or externally supplied scalar is used as a mode, enum, dimension class, limit, or other semantic parameter without proving it belongs to the required allowed domain. Do not use for direct arithmetic overflow, divide/modulus, or shift preconditions.",
+        "PARSER_CURSOR_REMAINING_EXTENT": "A parser, decoder, protocol, or file-format cursor/offset is advanced or dereferenced without proving that the required bytes remain between the current position and a visible end boundary. This includes a pointer/offset whose associated remaining-length value is not updated consistently.",
+        "SHIFT_WIDTH_REPRESENTABILITY": "A shift or bit-position operation is reached without proving that the shift count is within the operand width and that the shifted result remains representable. The immediate failed condition is shift-count/representability, not general arithmetic overflow.",
+        "SIZE_OFFSET_ARITHMETIC": "Overflow, underflow, wraparound, or signed/unsigned conversion first creates a wrong size, count, offset, allocation extent, or array index. Use this when a negative or narrowed value becomes an extent/index rather than when it only violates an operation-specific domain.",
+        "STRUCTURE_SHAPE_CARDINALITY": "Relations among dimensions, shapes, parallel collections, record counts, split/stride tables, or mode-dependent layout, including whether a width/height/depth/header relation can be represented by the allocated layout."
+      },
+      "precedence": "Apply allocation and state rules first. For numeric semantics, use SIZE_OFFSET_ARITHMETIC when conversion/sign creates a wrong extent/index, DIVIDE_MODULO_NONZERO for denominator preconditions, SHIFT_WIDTH_REPRESENTABILITY for shift preconditions, and PARSED_VALUE_DOMAIN_VALIDATION for the remaining semantic range/enum faults. Use OTHER for the removed lifetime, error, and protocol/trust conditions unless a remaining specific family is the earlier failed condition.",
+      "title": "T0 ablation: OTHER absorbs lifetime, error, and protocol semantics"
+    },
+    "M2": {
+      "families": {
+        "ALLOCATION_TRANSFER_EXTENT": "An allocation, resize, or object-size computation is insufficient for the amount later copied, read, written, initialized, or transferred, without arithmetic overflow being the first failure.",
+        "CAPACITY_INDEX_EXTENT": "An array, table, string, collection, or fixed-capacity object is indexed, iterated, or copied beyond its declared element count or capacity. Use this for count/index-to-capacity relations rather than a moving buffer cursor.",
+        "CONCURRENCY_ORDERING_ATOMICITY": "Missing synchronization, interleaving, atomicity, RCU, or publication/order across threads.",
+        "DIRECT_TRANSFER_EXTENT": "A read, write, copy, initialization, or direct buffer transfer uses an amount that can exceed a non-allocated source or destination extent. Do not use for a parser cursor/end relation, fixed-capacity index/count relation, or allocation-to-transfer disagreement.",
+        "ERROR_INITIALIZATION_PROPAGATION": "Unchecked failures, initialization, error propagation, or rollback failures.",
+        "INFORMATION_EXPOSURE_OUTPUT_CONTROL": "Outward stale/sensitive data, logging, timing, encoding, or response control.",
+        "LIFETIME_OWNERSHIP_CLEANUP": "Ownership, release, refcount, invalid reference, cleanup order, or callback-invalidated alias.",
+        "OBJECT_VALIDITY_TYPE_LOOKUP": "Object absence, invalid type/tag, failed lookup, invalid iterator/end state, optional presence, or invalid helper result.",
+        "OTHER": "No supported fit.",
+        "PARSER_CURSOR_REMAINING_EXTENT": "A parser, decoder, protocol, or file-format cursor/offset is advanced or dereferenced without proving that the required bytes remain between the current position and a visible end boundary.",
+        "REPRESENTATION_RANGE_SEMANTICS": "Signedness, narrowing/truncation, unit conversion, invalid divisor, shift/range semantics, or representation mismatch first creates an invalid value; do not use for ordinary size/offset wraparound.",
+        "SIZE_OFFSET_ARITHMETIC": "Overflow, underflow, or wraparound in size, count, allocation, offset, or address arithmetic first creates the wrong byte or element extent.",
+        "STATE_PERMISSION_TRUST_INVARIANT": "Protocol/application state, authorization, path/name trust, security configuration, semantic mode, or progress/cycle state.",
+        "STRUCTURE_SHAPE_CARDINALITY": "Relations among dimensions, shapes, parallel collections, record counts, split/stride tables, or mode-dependent layout."
+      },
+      "precedence": "Use SIZE_OFFSET_ARITHMETIC whenever arithmetic wraparound is the earliest failed condition. For direct extent faults, use PARSER_CURSOR_REMAINING_EXTENT only when a visible cursor/end relation is primary; otherwise use DIRECT_TRANSFER_EXTENT for a direct transfer amount. ALLOCATION_TRANSFER_EXTENT wins when allocation-versus-transfer disagreement is primary, and CAPACITY_INDEX_EXTENT wins for fixed-capacity or element-count relations.",
+      "title": "Memory-arithmetic split with parser cursors separated from direct transfers"
+    },
+    "M3": {
+      "families": {
+        "BUFFER_REGION": "A contiguous byte buffer or memory region.",
+        "COLLECTION_ENTRY": "Elements of an array, table, map, set or container.",
+        "EXECUTION_STATE": "Execution state, control context, counters, or progress state.",
+        "IDENTITY_PRIVILEGE": "A principal, capability, permission or trust identity.",
+        "NUMERIC_VALUE": "The computed scalar, length, offset or numeric representation itself.",
+        "OBJECT_REFERENCE": "A pointer, reference, object or iterator as such.",
+        "OTHER": "No supported risk object in this taxonomy.",
+        "RESOURCE_HANDLE": "An owned allocation, file, handle, descriptor or other managed resource.",
+        "SHARED_DATA": "An object whose shared access is central to the condition.",
+        "STRUCTURED_DATA": "A record, document, protocol layout, typed payload or format."
+      },
+      "precedence": "Classify the directly affected object. Use numeric only for computation or representation of the value itself. Prefer a specific shared object, identity, structured payload or owned resource over a generic container or reference. OTHER only when unsupported.",
+      "title": "Risk object"
+    },
+    "M4": {
+      "families": {
+        "ALLOCATE_RESIZE": "Allocate, reserve, grow or resize storage.",
+        "COMPUTE_CONVERT": "Calculate, transform numeric values or convert types.",
+        "COPY_TRANSFER": "Copy, move or transfer data between locations.",
+        "ITERATE_TRAVERSE": "Iterate, recurse or traverse a structure.",
+        "LOOKUP_RESOLVE": "Look up, resolve, acquire or locate a target.",
+        "OTHER": "No supported operation in this taxonomy.",
+        "PARSE_DECODE": "Parse, decode or interpret structured input.",
+        "READ_ACCESS": "Inspect, read, access or dereference data.",
+        "RELEASE_DESTROY": "Dispose, release, close, decrement ownership or destroy.",
+        "STATE_TRANSITION": "Perform a control decision or state transition.",
+        "SYNCHRONIZE": "Synchronize, coordinate or publish across threads.",
+        "WRITE_UPDATE": "Store, mutate, initialize or update data."
+      },
+      "precedence": "Choose the earliest operation carrying the risk. Prefer a specific composite operation such as decoding, copying or traversal over a constituent read or write. OTHER only when unsupported.",
+      "title": "Operation"
+    },
+    "M5": {
+      "families": {
+        "ATOMICITY": "Required mutual exclusion, visibility or indivisibility holds.",
+        "AUTHORITY": "Access is authorized and trust conditions hold.",
+        "COMPLETENESS": "Initialization, status handling, rollback or required work completes.",
+        "CONSISTENCY": "Multiple fields, dimensions, counts or structural relations agree.",
+        "EXISTENCE": "A required value, object, lookup result or resource is present and usable.",
+        "OTHER": "No supported invariant in this taxonomy.",
+        "PROGRESS": "Execution terminates or remains within its progress budget.",
+        "RANGE": "A position, amount, access or value falls within permitted bounds.",
+        "REPRESENTABILITY": "A computation, conversion or representation is defined and preserves the intended value.",
+        "TEMPORAL_VALIDITY": "Lifetime, ownership and required ordering remain valid at use.",
+        "TYPE_COMPATIBILITY": "A type, tag, interpretation or semantic use is compatible."
+      },
+      "precedence": "Classify the earliest unestablished invariant. Prefer representability for invalid computation, consistency for a relation among quantities, and range for direct bounds. Use temporal validity for stale objects and existence for absent ones. OTHER only when unsupported.",
+      "title": "Safety invariant"
+    }
+  }
+}

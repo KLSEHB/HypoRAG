@@ -1,0 +1,13 @@
+{
+  "pairs": {
+    "train": 156507,
+    "eval": 19605
+  },
+  "query_pools": 10011,
+  "official_train_subset": 3772,
+  "model_sha256": "9cd5621678dca1dfa650f6164d84b637d37ffe2ab6ac4a7227d006531f01436e",
+  "split_files": {
+    "train": "097e1bcb8e6a6716e5e83261b7476f65854ed669291f79a26ad36f9d3fcb4ad9",
+    "eval": "19c8b0dc9aa99c410b4889128dd56781f38259f1ad75b45c1f657b292feb40d5"
+  }
+}

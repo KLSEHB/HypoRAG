@@ -1,0 +1,47 @@
+{
+  "aggregation": "deterministic OR",
+  "comparison_hash": "5251cc6d07169304394c972c12da17754089a567f29d7d8c269f53dac4e5b6f5",
+  "dense_top_k": 10,
+  "evidence": "nonempty scalar string becomes one-element list",
+  "other_fields": "S0 function only",
+  "reranker": "9cd5621678dca1dfa650f6164d84b637d37ffe2ab6ac4a7227d006531f01436e",
+  "reranker_top_k": 3,
+  "s0": "conservative_v1",
+  "s5": "baseline",
+  "scope": "validation only, 75 targeted S5 calls; individual coverage is partial",
+  "settings": {
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "medium"
+    },
+    "model": "Qwen/Qwen3.8-27B",
+    "reasoning_effort": "medium",
+    "response_format": {
+      "type": "json_object"
+    },
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "taxonomy": {
+    "families": {
+      "ALLOCATION_TRANSFER_EXTENT": "An allocation, resize, or object-size computation is insufficient for the amount later copied, read, written, initialized, or transferred, without arithmetic overflow being the first failure.",
+      "CAPACITY_INDEX_EXTENT": "An array, table, string, collection, or fixed-capacity object is indexed, iterated, or copied beyond its declared element count or capacity. Use this for count/index-to-capacity relations rather than a moving buffer cursor.",
+      "CONCURRENCY_ORDERING_ATOMICITY": "Missing synchronization, interleaving, atomicity, RCU, or publication/order across threads.",
+      "DIRECT_TRANSFER_EXTENT": "A read, write, copy, initialization, or direct buffer transfer uses an amount that can exceed a non-allocated source or destination extent. Do not use for a parser cursor/end relation, fixed-capacity index/count relation, or allocation-to-transfer disagreement.",
+      "ERROR_INITIALIZATION_PROPAGATION": "Unchecked failures, initialization, error propagation, or rollback failures.",
+      "INFORMATION_EXPOSURE_OUTPUT_CONTROL": "Outward stale/sensitive data, logging, timing, encoding, or response control.",
+      "LIFETIME_OWNERSHIP_CLEANUP": "Ownership, release, refcount, invalid reference, cleanup order, or callback-invalidated alias.",
+      "OBJECT_VALIDITY_TYPE_LOOKUP": "Object absence, invalid type/tag, failed lookup, invalid iterator/end state, optional presence, or invalid helper result.",
+      "OTHER": "No supported fit.",
+      "PARSER_CURSOR_REMAINING_EXTENT": "A parser, decoder, protocol, or file-format cursor/offset is advanced or dereferenced without proving that the required bytes remain between the current position and a visible end boundary.",
+      "REPRESENTATION_RANGE_SEMANTICS": "Signedness, narrowing/truncation, unit conversion, invalid divisor, shift/range semantics, or representation mismatch first creates an invalid value; do not use for ordinary size/offset wraparound.",
+      "SIZE_OFFSET_ARITHMETIC": "Overflow, underflow, or wraparound in size, count, allocation, offset, or address arithmetic first creates the wrong byte or element extent.",
+      "STATE_PERMISSION_TRUST_INVARIANT": "Protocol/application state, authorization, path/name trust, security configuration, semantic mode, or progress/cycle state.",
+      "STRUCTURE_SHAPE_CARDINALITY": "Relations among dimensions, shapes, parallel collections, record counts, split/stride tables, or mode-dependent layout."
+    },
+    "precedence": "Use SIZE_OFFSET_ARITHMETIC whenever arithmetic wraparound is the earliest failed condition. For direct extent faults, use PARSER_CURSOR_REMAINING_EXTENT only when a visible cursor/end relation is primary; otherwise use DIRECT_TRANSFER_EXTENT for a direct transfer amount. ALLOCATION_TRANSFER_EXTENT wins when allocation-versus-transfer disagreement is primary, and CAPACITY_INDEX_EXTENT wins for fixed-capacity or element-count relations.",
+    "title": "Memory-arithmetic split with parser cursors separated from direct transfers"
+  },
+  "winner": "H1-P0"
+}

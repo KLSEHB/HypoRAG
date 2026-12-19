@@ -1,0 +1,10 @@
+3563436|COMPLETED|2026-12-16T15:09:05|2026-12-16T15:20:06|00:11:01|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563435_0|COMPLETED|2026-12-16T12:04:02|2026-12-16T15:09:05|03:05:03|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563435_1|COMPLETED|2026-12-16T12:04:02|2026-12-16T14:38:25|02:34:23|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563435_2|COMPLETED|2026-12-16T12:04:02|2026-12-16T14:51:56|02:47:54|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563435_3|COMPLETED|2026-12-16T12:04:02|2026-12-16T14:25:50|02:21:48|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563437_0|COMPLETED|2026-12-16T15:20:06|2026-12-16T17:26:05|02:05:59|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563437_1|COMPLETED|2026-12-16T15:20:06|2026-12-16T17:38:35|02:18:29|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563437_2|COMPLETED|2026-12-16T15:20:06|2026-12-16T17:29:12|02:09:06|gnode6|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563437_3|COMPLETED|2026-12-16T15:20:06|2026-12-16T17:30:58|02:10:52|gnode7|billing=6,cpu=6,gres/gpu:a40=1,gres/gpu=1,mem=20G,node=1
+3563441|COMPLETED|2026-12-16T17:38:36|2026-12-16T17:40:17|00:01:41|vnode1|billing=4,cpu=4,mem=12G,node=1

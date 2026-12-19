@@ -1,0 +1,27 @@
+﻿split,vuln_idx,safe_idx,exclusion_reason
+train,195818,60043,Mismatched commit IDs
+train,199221,14398,Mismatched commit IDs
+train,199823,77460,Mismatched commit IDs
+train,200657,187226,Mismatched commit IDs
+train,202134,173474,Mismatched commit IDs
+train,202142,155111,Mismatched commit IDs
+train,202931,14448,Mismatched commit IDs
+train,204020,174145,Mismatched commit IDs
+train,204198,58747,Mismatched commit IDs
+train,204372,174120,Mismatched commit IDs
+train,204525,68533,Mismatched commit IDs
+train,206690,81717,Mismatched commit IDs
+train,210916,69666,Mismatched commit IDs
+train,213575,77512,Mismatched commit IDs
+train,215497,32099,Mismatched commit IDs
+train,216354,175178,Mismatched commit IDs
+train,216630,16373,Mismatched commit IDs
+test,197517,230147,Mismatched commit IDs
+test,197796,187732,Mismatched commit IDs
+train,206947,389786,Excessive length
+train,204848,366657,Excessive length
+train,3126,160471,Excessive length
+train,10578,194887,Excessive length
+train,2684,160077,Excessive length
+train,210616,438627,Excessive length
+train,210449,435362,Excessive length

@@ -1,0 +1,25 @@
+{
+  "scope": "validation only, 75 targeted S5 calls; individual coverage is partial",
+  "winner": "H1-P0",
+  "taxonomy": "primevul_valid50_selected_14",
+  "taxonomy_definition_sha256": "85d4cbec440ff943072ce9f48970bd429b6294328a7a86a01dcecaec30f8553f",
+  "s0": "conservative_v1",
+  "s5": "baseline",
+  "settings": {
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "medium"
+    },
+    "model": "Qwen/Qwen3.8-27B",
+    "reasoning_effort": "medium",
+    "response_format": {
+      "type": "json_object"
+    },
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "dense_top_k": 10,
+  "reranker_top_k": 3,
+  "source_selection_sha256": "2a6493685351aab67c45714597a987df078a4400828287199fd2191ee0898d58"
+}

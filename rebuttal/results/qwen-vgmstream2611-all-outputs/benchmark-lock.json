@@ -1,0 +1,24 @@
+{
+  "cohort_sha256": "1336159b24cfc8dfd363cebe9df5bda9703c337e2518e839f9c49b1402434dd0",
+  "empty_policy": "S0 [] or JSON {} is benign; blank text and other validation failures are invalid",
+  "functions": 2611,
+  "knowledge": 3338,
+  "launcher_sha256": "d5d8b928661877271f5ede5b1bb08c25e5aa23633fcc66108900404caf717d99",
+  "prompt_choice": "H1-P0",
+  "runner_sha256": "cf8abc3950bd184aacdd734af323ebda6428ab7c243bfca8d2ae1baa05b4ab8b",
+  "settings": {
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "medium"
+    },
+    "model": "Qwen/Qwen3.8-27B",
+    "reasoning_effort": "medium",
+    "response_format": {
+      "type": "json_object"
+    },
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "source_lock": "05c47380a95c22fdc78c00ba9b0633a44f5adafeb8e92f5c72d9e6c1340300e2"
+}

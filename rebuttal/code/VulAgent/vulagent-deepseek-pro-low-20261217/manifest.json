@@ -1,0 +1,17 @@
+{
+ "upstream": "HotFrom/VulAgent",
+ "commit": "6d2b96dbaf75b894e12792701309dd5b34c85ce2",
+ "stats": {
+  "context": 339,
+  "empty": 78,
+  "missing": 16,
+  "different_commit": 2,
+  "masked_full_method": 2
+ },
+ "digests": {
+  "roles.json": "665945fb16ca90ca24be1d0de1df35f925e63fd29aba0b53400b815ce611f89e",
+  "blind.json": "9a37d62f4d4976816f14c7d63ae175b1545fe2fe6e4f019fd835a25332748a11",
+  "test.jsonl": "384758c25142b640f1768bb0d334c43f315c580022ae94973c66e77128fb3821",
+  "answer_key.json": "9e19230d3fe2044686a9de3234abb0bebe8d8415fd35e25f7352fb7ef50557a7"
+ }
+}

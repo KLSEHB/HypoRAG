@@ -1,0 +1,11 @@
+{
+  "functions": 2611,
+  "s0_records": 2611,
+  "s5_records": 2536,
+  "outcomes": {
+    "benign": 2433,
+    "vulnerable": 160,
+    "failed": 18
+  },
+  "raw_archive_files": 5185
+}

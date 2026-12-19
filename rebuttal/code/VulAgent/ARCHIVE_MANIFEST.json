@@ -1,0 +1,14 @@
+{
+  "package": "VulAgent final code and inputs for rebuttal",
+  "final_results_dir": "../../results/output/VulAgent",
+  "final_valid_pairs_by_run": {
+    "vulagent-medium-20261215": 433,
+    "vulagent-glm-4.5-low-20261217": 433,
+    "vulagent-deepseek-pro-low-20261217": 433
+  },
+  "final_results_sha256": {
+    "vulagent-medium-20261215": "80e8f4e64c0b26824c9a79793f1bd9836acb99a16f87825a127069e602dae069",
+    "vulagent-glm-4.5-low-20261217": "d0f966473be34211487354c4bcb300d05d5bc41056e38fc93dc5cb450bf7cc8e",
+    "vulagent-deepseek-pro-low-20261217": "a5268250fe3ae62f3d2f20a7ed2353c13d7eb8281c0bffcfc46cad81564f275d"
+  }
+}
